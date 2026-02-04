@@ -1,0 +1,28 @@
+// Repositories are managed via dependencyResolutionManagement in settings.gradle
+// This allprojects block is kept for backward compatibility but may be removed in future
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+// Configure build directory using modern Gradle API
+// Set root build directory to ../build (relative to android directory)
+def newBuildDir = rootProject.file("../build")
+rootProject.layout.buildDirectory.set(newBuildDir)
+
+subprojects {
+    // Set subproject build directories under root build directory
+    def newSubprojectBuildDir = new File(newBuildDir, project.name)
+    project.layout.buildDirectory.set(newSubprojectBuildDir)
+}
+
+subprojects {
+    project.evaluationDependsOn(":app")
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.layout.buildDirectory
+}
