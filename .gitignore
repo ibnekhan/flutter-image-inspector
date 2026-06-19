@@ -95,3 +95,7 @@ DerivedData/
 # Logs
 *.log
 logs/
+
+# Claude Code — commit shared config (.claude/settings.json, hooks/, toolkit.json),
+# ignore the per-machine permission allowlist.
+.claude/settings.local.json

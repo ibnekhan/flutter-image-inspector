@@ -1,0 +1,57 @@
+{
+  "$comment": "claude-toolkit project descriptor for flutter_image_inspector. Generated 06/19/2026 (preview).",
+  "project": {
+    "name": "flutter_image_inspector",
+    "type": "flutter-package",
+    "isPublishable": true,
+    "publishTarget": "pub.dev",
+    "runnableTarget": "example/"
+  },
+  "stack": {
+    "language": "Dart",
+    "framework": "Flutter",
+    "packageManager": "pub",
+    "flutterVersion": "3.35.7",
+    "flutterPin": "fvm (.fvmrc)",
+    "dartSdk": ">=3.9.0 <4.0.0",
+    "platforms": ["android", "ios"],
+    "monorepo": false
+  },
+  "commands": {
+    "install": "fvm flutter pub get",
+    "run": "cd example && fvm flutter run",
+    "test": "fvm flutter test",
+    "analyze": "fvm flutter analyze",
+    "format": "fvm dart format .",
+    "publishDryRun": "fvm flutter pub publish --dry-run"
+  },
+  "deviceTargets": {
+    "android": "any (emulator or device)",
+    "ios": "physical device or iOS <= 18.x simulator (iOS 26 sims blocked by ML Kit x86_64 forcing — see CLAUDE.md §5)"
+  },
+  "keyDependencies": {
+    "package": ["image:4.7.2", "google_mlkit_text_recognition:0.12.1"],
+    "example": ["camera:0.11.x", "image_picker:1.2.x", "permission_handler:11.3.x", "provider:6.1.x", "path_provider:2.1.x"]
+  },
+  "standards": {
+    "tier": "security-only",
+    "hipaa": false,
+    "hipaaRationale": "Handles food/supplement label text + image-quality signals only; no PHI. See CODING_STANDARDS.md §0."
+  },
+  "integrations": {
+    "crashReporting": null,
+    "analytics": null,
+    "iap": null,
+    "push": null,
+    "ci": null,
+    "localization": null,
+    "design": null,
+    "ticketTracker": null,
+    "note": "Minimal project — only on-device Google ML Kit. No external services wired (per user decision 06/19/2026)."
+  },
+  "baseline": {
+    "date": "06/19/2026",
+    "analyze": "1 info (dangling_library_doc_comments at lib/flutter_image_inspector.dart:1)",
+    "test": "21/21 pass"
+  }
+}
